@@ -1,481 +1,293 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday, Deli 🤍</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-    <style>
-        /* CSS Reset */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --blush-pink: #f7c8d7;
-            --pastel-pink: #fce7ee;
-            --cream-ivory: #fffaf5;
-            --champagne-cream: #f8efe6;
-            --dusty-rose: #e9a0b3;
-            --text-color: #5c4149;
-        }
-
-        body {
-            background: linear-gradient(135deg, var(--pastel-pink), var(--champagne-cream));
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Poppins', sans-serif;
-            overflow: hidden;
-            color: var(--text-color);
-        }
-
-        .ambient-glow {
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, var(--blush-pink) 0%, transparent 70%);
-            border-radius: 50%;
-            opacity: 0.5;
-            filter: blur(40px);
-            animation: float-glow 8s infinite alternate;
-            z-index: 1;
-        }
-        .glow-1 { top: 10%; left: 15%; }
-        .glow-2 { bottom: 10%; right: 15%; animation-delay: -4s; }
-
-        @keyframes float-glow {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(40px, -40px) scale(1.1); }
-        }
-
-        .scene {
-            position: relative;
-            width: 100vw;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            perspective: 1000px;
-            z-index: 5;
-        }
-
-        #particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 150;
-        }
-
-        .petal {
-            position: absolute;
-            background: linear-gradient(to bottom, #ffdde1, #e9a0b3);
-            border-radius: 15px 0px 15px 0px;
-            box-shadow: 0 0 10px rgba(238, 156, 167, 0.4);
-            opacity: 0;
-            animation: fall linear infinite;
-        }
-
-        @keyframes fall {
-            0% {
-                transform: translateY(-10vh) rotate(0deg) scale(0.5);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.8;
-            }
-            90% {
-                opacity: 0.8;
-            }
-            100% {
-                transform: translateY(110vh) rotate(360deg) scale(1);
-                opacity: 0;
-            }
-        }
-
-        .envelope-wrapper {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 340px;
-            height: 240px;
-            cursor: pointer;
-            z-index: 20;
-            transition: transform 0.5s ease;
-        }
-
-        .envelope-wrapper:hover {
-            transform: translate(-50%, -55px);
-        }
-
-        .envelope-back {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #e5d1be;
-            border-radius: 5px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-            z-index: 1;
-            transition: opacity 1s ease;
-        }
-
-        .letter {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 320px;
-            height: 220px;
-            background-color: #fffdfa;
-            border-radius: 3px;
-            z-index: 2;
-            transform: translate(-50%, -50%);
-            transition: transform 1s ease-in-out, width 1s ease-in-out, height 1s ease-in-out, border-radius 1s ease-in-out, box-shadow 1s ease-in-out;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            overflow: hidden;
-            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-            display: flex;
-            flex-direction: column;
-        }
-
-        .envelope-front {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 3;
-            pointer-events: none;
-            transition: opacity 1s ease;
-        }
-
-        .envelope-front::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 0;
-            height: 0;
-            border-style: solid;
-            border-width: 120px 170px;
-            border-color: transparent transparent var(--cream-ivory) var(--champagne-cream);
-            border-bottom-left-radius: 5px;
-        }
-
-        .envelope-front::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 0;
-            height: 0;
-            border-style: solid;
-            border-width: 120px 170px;
-            border-color: transparent var(--cream-ivory) var(--champagne-cream) transparent;
-            border-bottom-right-radius: 5px;
-        }
-
-        .flap {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            clip-path: polygon(0 0, 50% 50%, 100% 0);
-            background-color: #f1e2d3;
-            z-index: 4;
-            transform-origin: top;
-            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s 0.4s, opacity 1s ease 1s;
-        }
-
-        .ribbon {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 65px;
-            height: 65px;
-            background: var(--dusty-rose);
-            border-radius: 50%;
-            z-index: 5;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: opacity 0.5s ease;
-        }
-
-        .ribbon::before {
-            content: '🤍';
-            font-size: 26px;
-        }
-
-        .click-text {
-            position: absolute;
-            bottom: -50px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.3rem;
-            color: var(--dusty-rose);
-            opacity: 0.9;
-            transition: opacity 0.5s ease;
-            white-space: nowrap;
-            text-shadow: 0 2px 5px rgba(255,255,255,0.5);
-            letter-spacing: 1px;
-        }
-
-        /* --- STATE: OPENING (Step 1) --- */
-        .envelope-wrapper.open {
-            cursor: default;
-        }
-        .envelope-wrapper.open:hover {
-            transform: translate(-50%, -50%);
-        }
-
-        .envelope-wrapper.open .flap {
-            transform: rotateX(180deg);
-            z-index: 1;
-        }
-
-        .envelope-wrapper.open .ribbon {
-            opacity: 0;
-        }
-
-        .envelope-wrapper.open .click-text {
-            opacity: 0;
-        }
-
-        .envelope-wrapper.open .letter {
-            transform: translate(-50%, -180px);
-        }
-
-        /* --- STATE: FULL VIEW (Step 2) --- */
-        .envelope-wrapper.full-view .letter {
-            width: 90vw;
-            height: 85vh;
-            max-width: 700px;
-            transform: translate(-50%, -50%);
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-            z-index: 100;
-        }
-
-        .envelope-wrapper.full-view .envelope-back,
-        .envelope-wrapper.full-view .envelope-front,
-        .envelope-wrapper.full-view .flap {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        /* LETTER CONTENT */
-        .letter-content {
-            opacity: 0;
-            padding: 60px 50px;
-            height: 100%;
-            overflow-y: auto;
-            transition: opacity 1s ease 0.8s;
-            scrollbar-width: thin;
-            scrollbar-color: var(--dusty-rose) transparent;
-            pointer-events: none;
-        }
-
-        .letter-content::-webkit-scrollbar {
-            width: 6px;
-        }
-        .letter-content::-webkit-scrollbar-thumb {
-            background-color: var(--dusty-rose);
-            border-radius: 10px;
-        }
-
-        .envelope-wrapper.full-view .letter-content {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        /* Typography */
-        h1 {
-            font-family: 'Great Vibes', cursive;
-            font-size: 3.2rem;
-            color: var(--dusty-rose);
-            text-align: center;
-            margin-bottom: 30px;
-            font-weight: normal;
-        }
-
-        p {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.3rem;
-            line-height: 1.8;
-            margin-bottom: 20px;
-            color: #4a3a3f;
-            text-align: justify;
-        }
-
-        .signature {
-            margin-top: 40px;
-            text-align: right;
-            font-style: italic;
-            font-size: 1.4rem;
-        }
-
-        .decor {
-            text-align: center;
-            color: var(--blush-pink);
-            font-size: 1.5rem;
-            margin: 30px 0;
-            letter-spacing: 10px;
-        }
-
-        @media (max-width: 600px) {
-            .envelope-wrapper {
-                width: 280px;
-                height: 200px;
-            }
-            .envelope-front::before, .envelope-front::after {
-                border-width: 100px 140px;
-            }
-            .letter {
-                width: 260px;
-                height: 180px;
-            }
-            h1 {
-                font-size: 2.5rem;
-            }
-            p {
-                font-size: 1.15rem;
-                text-align: left;
-            }
-            .envelope-wrapper.full-view .letter {
-                width: 95vw;
-                height: 90vh;
-            }
-            .letter-content {
-                padding: 40px 25px;
-            }
-            .signature {
-                font-size: 1.25rem;
-            }
-        }
-    </style>
+    <title>Happy Birthday, Bunda 🤍</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
+
 <body>
 
-    <div class="ambient-glow glow-1"></div>
-    <div class="ambient-glow glow-2"></div>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <!-- Menggunakan bila-aku-jeje.mp3 karena lagu-bunda.mp3 belum ada di folder -->
+        <source src="bila-aku-jeje.mp3" type="audio/mp3">
+    </audio>
 
-    <div class="scene">
-        <div id="particles"></div>
+    <!-- Intro / Opening Scene -->
+    <section id="intro" class="intro-section">
+        <div id="mist-layer" class="mist-layer"></div>
+        <div id="bloom-layer" class="bloom-layer"></div>
+        <div class="sparkle-layer" id="sparkle-layer-intro"></div>
 
-        <div class="envelope-wrapper" id="envelope">
-            <div class="envelope-back"></div>
-            
-            <div class="letter" id="letter">
-                <div class="letter-content">
-                    <h1>Happy 20th Birthday, Deli 🤍</h1>
-                    <p>20 years old bgtt yah sekarang… sounds so big, so beautiful, so grown. Jujur aku aja masih suka ga nyangka kalo kita udah sejauh ini. Dari SMA yang isinya tugas, drama kecil, cape-capean sekolah, ketawa random, sampe sekarang kita udah jalan di hidup masing-masing, ga satu kelas lagi, beda kesibukan… tapi somehow, kamu tetep selalu ada jadi rumah yang sama buat aku.</p>
-                    
-                    <p>Aku selama ini selalu percaya kalo ga semua orang datang untuk bener bener stay tinggal di hidup kita. Banyak yang hadir cuma sebentar, cuma lewat. But u wkwkwk deli jujur ga nyangka kalo kita bisa tetep saling nge reach out satu sama lain semoga until we die ya...</p>
+        <div class="intro-content">
+            <h1 class="welcome-text">Selamat Datang</h1>
+            <p class="eyebrow">Untuk Bunda Tercinta 🤍</p>
 
-                    <p>Thank you ya… for every little thing yang mungkin bahkan kamu sendiri ga sadar pernah kamu lakuin buat aku. Makasih karena selalu datang. Makasih karena setiap aku bilang “aku gapapa,” kamu tetep ngerti kalo sebenarnya aku lagi butuh ditemenin. Makasih karena sejauh apa pun jaraknya, sesibuk apa pun harinya, kamu selalu nyempetin buat ada di samping aku padahal kamu sendiri juga sometimes ga okayy tapi kamu tetep hadir di samping aku walaupun aku ga cerita juga tapi I think kamu selalu berhasil nangkep if I don’t feel okay. Sometimes I wonder, what if di hidup I ga ketemu u waktu SMA dulu.</p>
+            <div id="gate" class="magic-gate">
+                <div class="gate-left">
+                    <div class="gate-pattern"></div>
+                </div>
+                <div class="gate-right">
+                    <div class="gate-pattern"></div>
+                </div>
 
-                    <p>5 tahun ternyata udah ahahaha bukan waktu yang sebentar ya... Dan lucunya, setelah semua waktu itu, aku masih tetep nyaman cerita apa aja ke kamu. Masih tetep nyari kamu pas dunia lagi berat. Masih tetep ngerasa tenang cuma karena tahu “oh ada deli, dan mereka semua yang I sayang”</p>
-
-                    <p>You are one of the softest parts of my life, Del. Kayaa apayaa tempat pulang yang ga pernah nge-judge GAA DENG ada judge nya juga biar sadar si kadang kadang I agree deh sometimes butuh judge jg, tempat istirahat waktu lagi cape dengan semua yg I gabisa ceritain. Dan I hope u know that hadirnya u itu berarti banget buat I, ga cuma I bahkan. More than words could ever explain.</p>
-
-                    <div class="decor">✧ ✧ ✧</div>
-
-                    <p>Di umur kamu yang sekarang, aku cuma mau doa yang paling baik buat kamu. Semoga hidup kamu pelan-pelan jadi lebih ringan. Semoga semua hal yang kamu perjuangin ketemu jalannya satu-satu. Semoga kamu selalu dikelilingi orang-orang yang sayang kamu setulus kamu nyayangin orang lain. Dan semoga nanti, di masa depan yang lagi kamu kejar sekarang, kamu bisa lihat ke belakang dan bangga sama diri kamu sendiri karena ternyata kamu berhasil bertahan sejauh ini.</p>
-
-                    <p>Please stay soft. Stay kind. Stay Deli yang selalu punya hati hangat buat orang-orang di sekitarnya. Dunia kadang terlalu keras, jadi jangan lupa istirahat kalo cape yaa deli. Jangan simpan semuanya sendirian.</p>
-
-                    <p>And if someday hidup terasa terlalu ramai, terlalu berat, atau terlalu sepi… I hope you remember that you still have me too. Always.</p>
-
-                    <p>Happy birthday once again to my favorite person from my high school days, to my safest friend, to someone who quietly became one of the most important people in my life.</p>
-
-                    <p class="signature">
-                        Thank you for staying.<br>
-                        Thank you for existing.<br>
-                        Thank you for being you, Deli 🤍
-                    </p>
+                <!-- Flowers beside the gate -->
+                <div class="gate-decorations">
+                    <div class="gate-flower flower-left"></div>
+                    <div class="gate-flower flower-right"></div>
                 </div>
             </div>
 
-            <div class="envelope-front"></div>
-            <div class="flap" id="flap"></div>
-            <div class="ribbon" id="ribbon"></div>
-            
-            <div class="click-text">click to open 🤍</div>
+            <p class="click-hint">"Buka gerbangnya pelan-pelan ya, Bun."</p>
         </div>
-    </div>
+    </section>
 
-    <script>
-        const envelope = document.getElementById('envelope');
-        const particlesContainer = document.getElementById('particles');
-        let isOpened = false;
+    <!-- Global Background Layers (Living Garden) -->
+    <div id="sunlight-layer" class="sunlight-layer"></div>
+    <div class="sparkle-layer" id="sparkle-layer-main"></div>
+    <div class="butterfly-layer" id="butterfly-layer-main"></div>
+    <div class="swaying-flowers-layer" id="swaying-flowers-main"></div>
 
-        envelope.addEventListener('click', () => {
-            if (isOpened) return;
-            isOpened = true;
+    <!-- Main Content (Hidden initially) -->
+    <main id="mainContent" class="main-content hidden">
 
-            envelope.classList.add('open');
+        <!-- Hero Section -->
+        <section class="hero-section hidden-scroll fade-up">
+            <div class="hero-bg-illustration"></div>
+            <div class="hero-text-wrapper">
+                <h1>Happy Birthday</h1>
+                <h2>Bunda 🤍</h2>
+                <p class="hero-message">
+                    Ada sebuah taman kecil yang Alya siapkan untuk Bunda.<br>
+                    Tempat di mana setiap senyum dan doa mekar untuk hari istimewa ini.
+                </p>
+            </div>
+            <div class="scroll-indicator fade-up-delay">
+                <span>Scroll perlahan ke bawah</span>
+                <div class="mouse"></div>
+            </div>
+        </section>
 
-            const bgMusic = document.getElementById('bgMusic');
-            if (bgMusic) {
-                bgMusic.volume = 0.4;
-                bgMusic.play().catch((err) => {
-                    console.log("Autoplay blocked or audio failed:", err);
-                });
-            }
-            
-            setTimeout(() => {
-                envelope.classList.add('full-view');
-                startFlowerShower();
-            }, 1000); 
-        });
+        <!-- Photo Section (Scrapbook) -->
+        <section class="photo-section hidden-scroll stagger-fade">
+            <div class="section-heading">
+                <p class="eyebrow">beberapa potongan kenangan</p>
+                <h3>Scrapbook of Love</h3>
+                <p>
+                    Di antara banyak hal yang pernah Alya syukuri, lahir sebagai putri Bunda adalah salah satunya.
+                </p>
+            </div>
 
-        function startFlowerShower() {
-            setInterval(createPetal, 300);
-        }
+            <div class="photo-grid scrapbook-grid">
+                <!-- Foto 1 (Old photo with baby) -->
+                <div class="photo-card type-1">
+                    <div class="tape tape-top-center"></div>
+                    <img src="foto/1.jpeg?v=1" alt="Kenangan Bunda 1">
+                    <p>Terima kasih karena selalu jadi rumah tempat Alya pulang.</p>
+                    <div class="decor pressed-flower-1"></div>
+                </div>
 
-        function createPetal() {
-            const petal = document.createElement('div');
-            petal.classList.add('petal');
-            
-            const size = Math.random() * 15 + 10;
-            const left = Math.random() * 100;
-            const duration = Math.random() * 5 + 6; // 6 to 11 seconds
-            const delay = Math.random() * 2;
-            
-            petal.style.width = `${size}px`;
-            petal.style.height = `${size}px`;
-            petal.style.left = `${left}vw`;
-            petal.style.animationDuration = `${duration}s`;
-            petal.style.animationDelay = `${delay}s`;
-            
-            const colors = ['#f7c8d7', '#e9a0b3', '#ffdde1', '#ee9ca7'];
-            petal.style.background = colors[Math.floor(Math.random() * colors.length)];
-            
-            particlesContainer.appendChild(petal);
+                <!-- Foto 2 (Standing together) -->
+                <div class="photo-card type-2">
+                    <div class="tape tape-top-left"></div>
+                    <div class="tape tape-bottom-right"></div>
+                    <img src="foto/2.jpeg?v=1" alt="Kenangan Bunda 2">
+                    <p>Bunda selalu mengerti Alya, bahkan saat Alya tidak mengatakan apa-apa.</p>
+                </div>
 
-            setTimeout(() => {
-                petal.remove();
-            }, (duration + delay) * 1000);
-        }
-    </script>
+                <!-- Foto 3 (Swapped: Sitting on sofa) -->
+                <div class="photo-card type-3">
+                    <div class="tape tape-top-right"></div>
+                    <img src="foto/4.jpeg?v=1" alt="Kenangan Bunda 4">
+                    <p>Semoga Bunda selalu sehat, panjang umur, dan bahagia.</p>
+                </div>
 
-    <audio id="bgMusic" loop>
-        <source src="piano-man.mp3" type="audio/mp3">
-    </audio>
+                <!-- Foto 4 (Swapped: Outdoor selfie) -->
+                <div class="photo-card type-4">
+                    <div class="ribbon-clip"></div>
+                    <img src="foto/3.jpeg?v=1" alt="Kenangan Bunda 3">
+                    <p>Di balik senyum hangat Bunda, ada kekuatan luar biasa yang selalu Alya kagumi.</p>
+                    <div class="decor pressed-leaf-1"></div>
+                </div>
 
+                <!-- Foto 5 (Old family photo) -->
+                <div class="photo-card type-5">
+                    <div class="photo-frame-inner">
+                        <img src="foto/5.jpeg?v=1" alt="Kenangan Bunda 5">
+                    </div>
+                    <p>Alya mungkin tidak selalu bilang, tapi Alya sangat sayang Bunda.</p>
+                    <div class="decor small-bow"></div>
+                </div>
+
+                <!-- Foto 6 (Recent family photo) -->
+                <div class="photo-card type-6">
+                    <div class="tape tape-top-center"></div>
+                    <div class="tape tape-bottom-center"></div>
+                    <img src="foto/6.jpeg?v=1" alt="Kenangan Bunda 6">
+                    <p>Bunda adalah sosok paling cantik dan berharga dalam hidup Alya.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quote Section -->
+        <section class="quote-section hidden-scroll fade-in-slow">
+            <div class="quote-wrapper">
+                <p class="quote-text">
+                    "Di setiap rumah selalu ada seseorang yang membuat semuanya terasa hangat.<br><br>
+                    Untuk Alya,<br><br>
+                    orang itu selalu Bunda."
+                </p>
+            </div>
+        </section>
+
+        <!-- Letter Section -->
+        <section class="letter-section hidden-scroll zoom-in-soft" id="letter-section">
+            <div class="letter-heading">
+                <p class="eyebrow">sepucuk surat untuk bunda</p>
+                <h3>Dari Alya</h3>
+                <p>Klik amplop ini pelan-pelan ya, Bun.</p>
+            </div>
+
+            <div id="envelope" class="envelope-wrapper">
+                <div class="envelope-back"></div>
+
+                <div class="letter-paper">
+
+                    <!-- Beautiful Bouquet Decoration -->
+                    <div class="bouquet-decoration" id="bouquet">
+                        <div class="bouquet-leaves">
+                            <div class="leaf leaf-1"></div>
+                            <div class="leaf leaf-2"></div>
+                            <div class="leaf leaf-3"></div>
+                            <div class="leaf leaf-4"></div>
+                        </div>
+                        <div class="bouquet-stems">
+                            <div class="stem stem-1"></div>
+                            <div class="stem stem-2"></div>
+                            <div class="stem stem-3"></div>
+                        </div>
+                        <div class="bouquet-flowers">
+                            <div class="white-peony peony-1"></div>
+                            <div class="coral-peony peony-2"></div>
+                            <div class="white-rose rose-1"></div>
+                            <div class="pink-rose rose-2"></div>
+                            <div class="hydrangea hyd-1"></div>
+                            <div class="babys-breath bb-1"></div>
+                            <div class="babys-breath bb-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="letter-content" id="letter-text">
+                        <h1>Happy Birthday, Bunda 🤍</h1>
+
+                        <p>Bunda,</p>
+
+                        <p>Selamat ulang tahun ya, Bun.</p>
+
+                        <p>Hari ini Alya cuma ingin bilang terima kasih. Terima kasih karena selama ini Bunda sudah jadi
+                            salah satu alasan Alya bisa berdiri sampai sejauh ini. Mungkin Alya tidak selalu pandai
+                            menunjukkan rasa sayang Alya, tidak selalu bisa mengucapkan semuanya secara langsung, kadang
+                            lebih sering diam dan terlihat cuek. Tapi di dalam hati Alya, Bunda selalu punya tempat yang
+                            sangat besar.</p>
+
+                        <p>Terima kasih karena sudah selalu sabar, bahkan di hari-hari ketika Bunda sedang lelah tapi
+                            tetap memilih untuk tersenyum hangat. Terima kasih karena sudah berusaha memberikan yang
+                            terbaik untuk keluarga, meskipun Alya tahu kadang Bunda memendam lelah dan sedih sendirian.
+                            Terima kasih karena dengan cara Bunda sendiri, Bunda selalu menjaga, mendukung, dan
+                            menyayangi Alya tanpa syarat.</p>
+
+                        <p>Alya tahu, kasih sayang Bunda kadang tidak selalu ditunjukkan dengan hal-hal yang mewah.
+                            Kadang bentuknya sangat sederhana. Apalagi sekarang kita berjauhan karena Alya kuliah. Tapi
+                            entah kenapa, setiap kali Alya sedang banyak pikiran atau benar-benar lelah, selalu saja ada
+                            momen tiba-tiba Bunda menelepon cuma untuk memastikan Alya sudah makan atau belum. Seolah
+                            insting seorang ibu memang selalu tahu.</p>
+
+                        <p>Bahkan saat Alya sedang stres dan ingin istirahat sebentar, Bunda tidak pernah marah. Justru
+                            Bunda yang paling mendukung Alya kalau ingin istirahat atau <i>refreshing</i>. Dari doa-doa
+                            yang selalu Bunda panjatkan di sepertiga malam, sampai perhatian tulus Bunda agar Alya bisa
+                            kembali tersenyum dan semangat lagi, semua itu adalah bentuk kasih sayang besar yang selalu
+                            Alya
+                            hargai.</p>
+
+                        <p>Semakin Alya besar, Alya semakin sadar bahwa kehadiran Bunda adalah sebuah anugerah yang luar
+                            biasa. Dan hari ini, Alya ingin Bunda tahu bahwa semua itu Alya ingat. Semua pengorbanan
+                            Bunda, semua lelah Bunda, semua cinta Bunda, tidak pernah Alya lupakan.</p>
+
+                        <p>Di ulang tahun Bunda ini, Alya berdoa semoga Bunda selalu diberi kesehatan, umur yang
+                            panjang, hati yang tenang, rezeki yang lancar, dan kebahagiaan yang tidak putus-putus.
+                            Semoga semua lelah Bunda diganti dengan kebaikan. Semoga Bunda selalu dikelilingi rasa
+                            sayang, dimudahkan urusannya, dan selalu dalam lindungan Allah.</p>
+
+                        <p>Alya juga cuma ingin meminta satu hal... semoga Bunda lebih banyak memikirkan kebahagiaan dan
+                            diri Bunda sendiri, ya. Boleh kok sesekali beristirahat kalau lelah.</p>
+
+                        <p>Maaf kalau Alya belum selalu bisa jadi anak yang paling baik. Maaf kalau masih sering
+                            merepotkan, masih banyak kurangnya, dan belum bisa membalas semua yang Bunda berikan. Tapi
+                            Alya sedang berusaha, Bun. Pelan-pelan, Alya ingin jadi anak yang bisa Bunda banggakan.</p>
+
+                        <p>Bunda adalah wanita terhebat dan terindah dalam hidup Alya. Malaikat tanpa sayap yang Allah
+                            kirimkan untuk Alya.</p>
+
+                        <p>Selamat ulang tahun, Bunda. Semoga hari ini Bunda merasa dicintai, dihargai, dan sangat
+                            disyukuri.</p>
+
+                        <p>Terima kasih karena sudah menjadi Bunda Alya.</p>
+
+                        <p>Alya sayang Bunda, selalu.</p>
+
+                        <p class="signature">
+                            Dari Alya,<br>
+                            Putri Sulungmu Tercinta.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+
+                <!-- Ribbon around the envelope -->
+                <div class="envelope-ribbon-vertical"></div>
+                <div class="envelope-ribbon-horizontal"></div>
+                <div class="envelope-ribbon-knot"></div>
+
+                <div class="emboss-flower"></div>
+                <div class="click-text">klik untuk buka surat ✨</div>
+            </div>
+        </section>
+
+        <!-- Ending Section -->
+        <section class="ending-section hidden-scroll fade-bloom" id="ending-section">
+            <div class="ending-garden">
+                <div class="sun-evening"></div>
+                <div class="ending-flowers-container" id="ending-flowers-container">
+                    <!-- Flowers will bloom via JS -->
+                </div>
+
+                <div class="ending-content">
+                    <h1>Happy Birthday</h1>
+                    <h2>Bunda 🤍</h2>
+                    <p class="ending-message">
+                        Terima kasih sudah menjadi rumah paling hangat yang pernah Alya miliki.<br><br>
+                        Semoga Bunda selalu sehat, panjang umur, penuh kebahagiaan, dan selalu dikelilingi cinta
+                        sebagaimana Bunda selalu mengelilingi keluarga dengan kasih sayang.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Shower particles -->
+    <div id="petals-container"></div>
+    <div id="opening-petals-container"></div>
+
+    <script src="script.js?v=5"></script>
 </body>
+
 </html>
